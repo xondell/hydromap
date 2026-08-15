@@ -1,38 +1,105 @@
 <div align="center">
+
+# 🌊 Hydromap
+
+### Tactical Geo-Tracker for public drinking water
+
+A native Android app that finds nearby drinking fountains and water sources using **OpenStreetMap / Overpass data**, wrapped in a futuristic radar-inspired interface.
+
+![Kotlin](https://img.shields.io/badge/Kotlin-native-B125EA?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
+![Android](https://img.shields.io/badge/Android-API_24+-3DDC84?logo=android&logoColor=white)
+![Room](https://img.shields.io/badge/Room-offline_cache-3DDC84)
+
 </div>
 
-# Hydromap 🌊🤖 // Tactical Geo-Tracker 
+---
 
-**Hydromap** is a cutting-edge drinking-fountain and water-source tracker with a futuristic radar aesthetic. Built entirely native in Kotlin/Jetpack Compose, it queries real-time OpenStreetMap data to locate hydration nodes globally.
+## 🎯 Mission
 
-![Kotlin](https://img.shields.io/badge/Kotlin-B125EA?style=for-the-badge&logo=kotlin&logoColor=white) 
-![Android Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=android&logoColor=white)
-![Room Database](https://img.shields.io/badge/Room_DB-3DDB85?style=for-the-badge&logo=android&logoColor=white)
+Finding safe drinking water should be fast, visual, and useful even when connectivity is limited.
+
+Hydromap turns nearby water infrastructure into an interactive tactical map, combining live geographic data with local caching and community contributions.
+
+## ✨ Features
+
+- 📡 **Radar-style map** — custom grid visualization with an intentionally tactical UI.
+- 🌍 **OpenStreetMap integration** — queries Overpass data for nearby water sources.
+- 🎚 **Adjustable search radius** — scan the area around the current location.
+- 💧 **Water-source details** — potable status, cost, bottle-refill capability, accessibility and other attributes.
+- ♿ **Fast filtering** — focus on potable or wheelchair-accessible locations.
+- 📷 **Photo attachments** — attach device photos to newly registered sources.
+- 🧭 **Navigation hand-off** — open a selected source in Google Maps.
+- 🏅 **Gamification** — earn XP and progress through contribution levels.
+- 🗄 **Offline regional cache** — keep selected source data locally through Room.
+
+## 🧱 Tech stack
+
+| Layer | Technology |
+|---|---|
+| Language | Kotlin |
+| UI | Jetpack Compose |
+| Local persistence | Room |
+| Geographic data | OpenStreetMap / Overpass API |
+| Navigation | Google Maps hand-off |
+| Build system | Gradle Kotlin DSL |
+
+The repository also includes `.env.example` for local API configuration.
+
+## 🚀 Build & run
+
+### Requirements
+
+- Android Studio
+- Android SDK with API 24+ target/device support
+- A physical Android device or emulator
+
+### Setup
+
+```bash
+git clone https://github.com/xondell/hydromap.git
+cd hydromap
+```
+
+Then:
+
+1. Open the repository in **Android Studio**.
+2. Allow Gradle to sync.
+3. Copy the environment template:
+
+```bash
+cp .env.example .env
+```
+
+4. Add the required local API values, including `GEMINI_API_KEY` where configured by the project.
+5. Run the app on an emulator or physical device.
+
+## 📁 Repository structure
+
+```text
+hydromap/
+├── app/                    # Android application module
+├── gradle/                 # Gradle wrapper/configuration
+├── .env.example            # Environment variable template
+├── build.gradle.kts        # Root build configuration
+├── gradle.properties
+└── settings.gradle.kts
+```
+
+## 🧭 Product direction
+
+Hydromap is designed around a simple loop:
+
+```text
+Discover → Inspect → Navigate → Contribute → Cache
+```
+
+That makes it useful both as a local utility and as a community-maintained map of hydration infrastructure.
 
 ---
 
-## 🚀 Features (Upgraded)
+<div align="center">
 
-- 📡 **Tactical Radar Canvas Map**: Interactive custom grid visualization that mimics a high-tech orbital radar tracker.
-- 🌍 **OpenStreetMap Integration**: Real-time querying of Overpass API to scan local water sources globally within customizable radii.
-- 🏅 **Agent Gamification**: Earn XP and level up from *Novice Scout* to *Hydro Master* by contributing new fountains and filing operational reports.
-- 🎯 **Advanced Filtering**: Toggle map pins in real-time to locate ONLY **Potable** nodes or **Wheelchair Accessible** hubs.
-- 📷 **Telemetry Attachments**: Upload photos directly to newly registered water sources from your device.
-- 🧭 **Turn-by-Turn Navigation**: Hit "NAVIGATE" to seamlessly drop routing commands through Google Maps directly to the source.
-- 💧 **Extended Analytics**: In-depth fountain attributes including Free/Paid cost data, flow capacity, and bottle-refill capabilities.
-- 🗄️ **Offline Regional Caching**: Secure cache segments and custom localized fountains directly to the Room DB for off-grid operations.
+**Stay hydrated. Stay connected.** 🛰️
 
----
-
-## 🛠️ Build Instructions
-
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
-
-1. Clone the repository and open Android Studio.
-2. Select **Open** and choose the downloaded directory.
-3. Allow Gradle to sync.
-4. **Environment Variables**: Create a file named `.env` in the root directory and set `GEMINI_API_KEY` to your Gemini API key (see `.env.example`).
-5. Run the app on a physical device or emulator (API 24+).
-
----
-*Stay Hydrated. Stay Connected.* 🛰️
+</div>
