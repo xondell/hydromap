@@ -87,6 +87,18 @@ OpenStreetMap data is community-maintained. Potability, accessibility and other 
 
 Hydromap is a product/prototype repository exploring how geospatial data, offline mobile UX and community contribution can work together in a focused utility.
 
+## Build configuration notes
+
+The Android module declares `minSdk = 24`, `targetSdk = 36` and compile SDK **36.1** in [app/build.gradle.kts](app/build.gradle.kts). Install the matching Android SDK through Android Studio.
+
+This checkout does not include a Gradle wrapper (`gradlew` or `gradle-wrapper.properties`). Use an appropriately configured Android Studio/Gradle environment; a bare `./gradlew` command cannot run from this checkout alone. Plugin versions are recorded in [gradle/libs.versions.toml](gradle/libs.versions.toml).
+
+The debug signing configuration references a root `debug.keystore`, which is not tracked. Create/configure a local debug keystore before running that build variant. Release signing reads `KEYSTORE_PATH`, `STORE_PASSWORD` and `KEY_PASSWORD` from the environment.
+
+## Source guide
+
+[Map UI](app/src/main/java/com/example/ui/screens/MapScreen.kt) · [Room data layer](app/src/main/java/com/example/data) · [Overpass client](app/src/main/java/com/example/network) · [Unit tests](app/src/test) · [Instrumented tests](app/src/androidTest)
+
 ---
 
 <div align="center">
