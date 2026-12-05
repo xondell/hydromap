@@ -106,3 +106,9 @@ The debug signing configuration references a root `debug.keystore`, which is not
 **Find water. Understand the source. Keep useful places available offline.**
 
 </div>
+
+## Build entry points
+
+Open [settings.gradle.kts](settings.gradle.kts) as the Android Studio project. [build.gradle.kts](build.gradle.kts) declares the root plugins, [gradle/libs.versions.toml](gradle/libs.versions.toml) pins build tooling, and [app/build.gradle.kts](app/build.gradle.kts) defines SDK and signing settings.
+
+Run the `app` configuration on an emulator/device. Use the IDE's Gradle tasks for unit and instrumented tests; instrumentation requires a running device. Copying `.env.example` alone does not install the Android SDK, supply signing material or create the absent Gradle wrapper.
